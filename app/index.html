@@ -91,14 +91,105 @@ var PLAY_LIVE = false;   // true kad NoteGo izađe na Google Play
 
 var T = {
   hr: { sub:"Bilješke, liste i termini – NoteGo te podsjeti i kaže kada trebaš krenuti.", ios:"Preuzmi za iPhone", android:"Preuzmi za Android", soon:"Android – uskoro", f1:"Bilješke i liste za kupovinu s kvačicama", f2:"Termini sami idu u kalendar, s podsjetnicima", f3:"„Krenite u …” – vrijeme puta s prometom", f4:"Pošalji listu ili termin prijatelju", privacy:"Pravila privatnosti",
-        from:"Poslano s NoteGo", import:"Preuzmi u NoteGo", copy:"Kopiraj listu", copied:"Kopirano ✓ – zalijepi u NoteGo", iosHint:"Na iPhoneu: kopiraj listu i zalijepi je u NoteGo kao novu bilješku. Izravno preuzimanje stiže uskoro.", noApp:"Još nemaš NoteGo?", copyA:"Kopiraj termin", hintA:"Na iPhoneu: kopiraj termin i zalijepi ga u NoteGo kao novu bilješku – datum, sat i adresu NoteGo prepozna sam." },
+        from:"Poslano s NoteGo", import:"Preuzmi u NoteGo", copy:"Kopiraj listu", copied:"Kopirano ✓ – zalijepi u NoteGo", iosHint:"Na iPhoneu: kopiraj listu i zalijepi je u NoteGo kao novu bilješku. Izravno preuzimanje stiže uskoro.", noApp:"Još nemaš NoteGo?" },
   de: { sub:"Notizen, Listen und Termine – NoteGo erinnert dich und sagt, wann du losfahren musst.", ios:"Für iPhone laden", android:"Für Android laden", soon:"Android – bald verfügbar", f1:"Notizen und Einkaufslisten zum Abhaken", f2:"Termine automatisch im Kalender, mit Erinnerungen", f3:"„Jetzt losfahren“ – Fahrzeit mit Verkehr", f4:"Liste oder Termin an Freunde senden", privacy:"Datenschutz",
-        from:"Gesendet mit NoteGo", import:"In NoteGo übernehmen", copy:"Liste kopieren", copied:"Kopiert ✓ – in NoteGo einfügen", iosHint:"Auf dem iPhone: Liste kopieren und in NoteGo als neue Notiz einfügen. Direktes Übernehmen kommt bald.", noApp:"Noch kein NoteGo?", copyA:"Termin kopieren", hintA:"Auf dem iPhone: Termin kopieren und in NoteGo als neue Notiz einfügen – Datum, Uhrzeit und Adresse erkennt NoteGo selbst." },
+        from:"Gesendet mit NoteGo", import:"In NoteGo übernehmen", copy:"Liste kopieren", copied:"Kopiert ✓ – in NoteGo einfügen", iosHint:"Auf dem iPhone: Liste kopieren und in NoteGo als neue Notiz einfügen. Direktes Übernehmen kommt bald.", noApp:"Noch kein NoteGo?" },
   en: { sub:"Notes, lists and appointments – NoteGo reminds you and tells you when to leave.", ios:"Get it for iPhone", android:"Get it for Android", soon:"Android – coming soon", f1:"Notes and shopping lists with checkboxes", f2:"Appointments go to your calendar, with reminders", f3:"“Leave now” – travel time with traffic", f4:"Send a list or appointment to friends", privacy:"Privacy",
-        from:"Sent with NoteGo", import:"Add to NoteGo", copy:"Copy list", copied:"Copied ✓ – paste into NoteGo", iosHint:"On iPhone: copy the list and paste it into NoteGo as a new note. Direct import is coming soon.", noApp:"No NoteGo yet?", copyA:"Copy appointment", hintA:"On iPhone: copy the appointment and paste it into NoteGo as a new note – NoteGo recognizes date, time and address." },
+        from:"Sent with NoteGo", import:"Add to NoteGo", copy:"Copy list", copied:"Copied ✓ – paste into NoteGo", iosHint:"On iPhone: copy the list and paste it into NoteGo as a new note. Direct import is coming soon.", noApp:"No NoteGo yet?" },
   es: { sub:"Notas, listas y citas: NoteGo te avisa y te dice cuándo salir.", ios:"Descargar para iPhone", android:"Descargar para Android", soon:"Android – muy pronto", f1:"Notas y listas de compras con casillas", f2:"Las citas van al calendario, con recordatorios", f3:"«Sal ahora»: tiempo de viaje con tráfico", f4:"Envía una lista o cita a tus amigos", privacy:"Privacidad",
-        from:"Enviado con NoteGo", import:"Añadir a NoteGo", copy:"Copiar lista", copied:"Copiado ✓ – pégalo en NoteGo", iosHint:"En iPhone: copia la lista y pégala en NoteGo como nota nueva. La importación directa llega pronto.", noApp:"¿Aún no tienes NoteGo?", copyA:"Copiar cita", hintA:"En iPhone: copia la cita y pégala en NoteGo como nota nueva; NoteGo reconoce fecha, hora y dirección." },
+        from:"Enviado con NoteGo", import:"Añadir a NoteGo", copy:"Copiar lista", copied:"Copiado ✓ – pégalo en NoteGo", iosHint:"En iPhone: copia la lista y pégala en NoteGo como nota nueva. La importación directa llega pronto.", noApp:"¿Aún no tienes NoteGo?" },
   ru: { sub:"Заметки, списки и встречи — NoteGo напомнит и подскажет, когда выезжать.", ios:"Скачать для iPhone", android:"Скачать для Android", soon:"Android — скоро", f1:"Заметки и списки покупок с галочками", f2:"Встречи сами попадают в календарь, с напоминаниями", f3:"«Пора выезжать» — время в пути с учётом пробок", f4:"Отправьте список или встречу друзьям", privacy:"Конфиденциальность",
-        from:"Отправлено из NoteGo", import:"Добавить в NoteGo", copy:"Скопировать список", copied:"Скопировано ✓ — вставьте в NoteGo", iosHint:"На iPhone: скопируйте список и вставьте его в NoteGo как новую заметку. Прямой импорт скоро появится.", noApp:"Ещё нет NoteGo?", copyA:"Скопировать встречу", hintA:"На iPhone: скопируйте встречу и вставьте её в NoteGo как новую заметку — дату, время и адрес NoteGo распознает сам." },
+        from:"Отправлено из NoteGo", import:"Добавить в NoteGo", copy:"Скопировать список", copied:"Скопировано ✓ — вставьте в NoteGo", iosHint:"На iPhone: скопируйте список и вставьте его в NoteGo как новую заметку. Прямой импорт скоро появится.", noApp:"Ещё нет NoteGo?" },
   pt: { sub:"Notas, listas e compromissos – o NoteGo lembra você e diz quando sair.", ios:"Baixar para iPhone", android:"Baixar para Android", soon:"Android – em breve", f1:"Notas e listas de compras com caixas de seleção", f2:"Compromissos vão para o calendário, com lembretes", f3:"«Saia agora» – tempo de viagem com trânsito", f4:"Envie uma lista ou compromisso a amigos", privacy:"Privacidade",
-        from:"Enviado com NoteGo", import:"Adicionar ao NoteGo", copy:"Copiar lista", copied:"Copiado ✓ – cole no NoteGo", iosHint:"No iPhone: copie a lista e cole no NoteGo como nova nota. A importação direta chega em breve.", noApp:"Ainda não tem o NoteGo?", copyA:"Copiar compromisso", hintA:"No iPhone: copie o compromisso e cole no NoteGo como nova nota – data
+        from:"Enviado com NoteGo", import:"Adicionar ao NoteGo", copy:"Copiar lista", copied:"Copiado ✓ – cole no NoteGo", iosHint:"No iPhone: copie a lista e cole no NoteGo como nova nota. A importação direta chega em breve.", noApp:"Ainda não tem o NoteGo?" }
+};
+var lang = (navigator.language || "en").slice(0, 2).toLowerCase();
+if (["bs", "sr", "sh"].indexOf(lang) >= 0) lang = "hr";
+var t = T[lang] || T.en;
+document.documentElement.lang = lang in T ? lang : "en";
+document.querySelectorAll("[data-t]").forEach(function (el) { el.textContent = t[el.dataset.t]; });
+
+var ua = navigator.userAgent;
+var isAndroid = /Android/i.test(ua);
+var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+// Gumbi za trgovine
+var ios = document.getElementById("ios"), android = document.getElementById("android");
+ios.href = APP_STORE_URL;
+if (PLAY_LIVE) { android.href = PLAY_URL; } else { android.querySelector("span").textContent = t.soon; android.classList.add("soon"); android.removeAttribute("href"); }
+
+// ▼ Lista iz linka: …/app/#<base64url teksta>
+function decode(s) {
+  try {
+    s = s.replace(/-/g, "+").replace(/_/g, "/");
+    while (s.length % 4) s += "=";
+    var bin = atob(s), bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder("utf-8").decode(bytes);
+  } catch (e) { return null; }
+}
+var hash = location.hash.slice(1);
+var text = hash ? decode(hash) : null;
+
+if (text && text.trim()) {
+  var lines = text.split("\n").map(function (l) { return l.trim(); }).filter(Boolean);
+  var title = lines.shift() || "";
+  document.getElementById("s-title").textContent = title;
+  var meta = document.getElementById("s-meta"), list = document.getElementById("s-items");
+  var open = [];
+  lines.forEach(function (l) {
+    var m = l.match(/^(☐|☑)\s*(.*)$/);
+    if (m) {
+      var li = document.createElement("li"), box = document.createElement("span"), tx = document.createElement("span");
+      box.className = "box" + (m[1] === "☑" ? " on" : "");
+      tx.textContent = m[2];
+      if (m[1] === "☑") tx.className = "done-t"; else open.push(m[2]);
+      li.appendChild(box); li.appendChild(tx); list.appendChild(li);
+    } else {
+      var p = document.createElement("div");
+      p.className = "note-line meta";
+      p.textContent = l;
+      meta.appendChild(p);
+    }
+  });
+  if (!list.children.length) list.hidden = true;
+
+  document.getElementById("shared").hidden = false;
+  document.getElementById("shared-btns").hidden = false;
+  document.getElementById("landing").hidden = true;
+  document.getElementById("features").hidden = true;
+
+  // Android: otvori NoteGo (notego://import?d=…); ako nije instaliran → Google Play
+  var imp = document.getElementById("import");
+  if (isAndroid) {
+    imp.href = "intent://import?d=" + encodeURIComponent(hash) +
+      "#Intent;scheme=notego;package=com.ivicamaric.notego;S.browser_fallback_url=" +
+      encodeURIComponent(PLAY_LIVE ? PLAY_URL : location.href.split("#")[0]) + ";end";
+  } else {
+    imp.hidden = true;                       // iPhone: izravni uvoz stiže u verziji 1.1
+    document.getElementById("ios-hint").hidden = false;
+    document.getElementById("copy").classList.add("primary");
+  }
+
+  // Kopiraj: „Naslov: a, b, c” – NoteGo ga sam pretvori u listu
+  var copyText = open.length ? title + ": " + open.join(", ") : [title].concat(lines).join("\n");
+  document.getElementById("copy").addEventListener("click", function () {
+    var btn = this;
+    function ok() { btn.querySelector("span").textContent = t.copied; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(copyText).then(ok, function () { window.prompt("", copyText); });
+    } else { window.prompt("", copyText); }
+  });
+
+  // Trgovine ispod, kao „Još nemaš NoteGo?”
+  var h = document.createElement("p");
+  h.className = "hint"; h.style.margin = "24px 0 8px"; h.textContent = t.noApp;
+  ios.parentNode.parentNode.insertBefore(h, ios.parentNode);
+}
+
+// Gumb za vlastiti telefon je istaknut i prvi
+if (isAndroid && PLAY_LIVE) { android.classList.add("primary"); ios.parentNode.appendChild(ios); }
+else if (!text) { ios.classList.add("primary"); }
+</script>
+</body>
+</html>
