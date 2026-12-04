@@ -42,6 +42,7 @@ li span:first-child { font-size:1.3rem; }
 .box.on::after { content:""; position:absolute; left:6px; top:2px; width:5px; height:10px; border:solid #fff; border-width:0 2px 2px 0; transform:rotate(45deg); }
 .done-t { text-decoration:line-through; color:var(--done); }
 .note-line { padding:2px 0; overflow-wrap:anywhere; }
+.code { font-family: ui-monospace, Menlo, monospace; font-size:2rem; font-weight:800; letter-spacing:.08em; margin:14px 0 6px; text-align:center; }
 footer { margin-top:28px; font-size:.85rem; color:var(--muted); }
 footer a { color:var(--muted); }
 [hidden] { display:none !important; }
@@ -60,6 +61,18 @@ footer a { color:var(--muted); }
     <a id="import" class="btn primary" href="#"><span data-t="import"></span></a>
     <button id="copy" class="btn" type="button"><span data-t="copy"></span></button>
     <p id="ios-hint" class="hint" data-t="iosHint" hidden></p>
+  </div>
+
+  <!-- Poziv za povezivanje (link …/app/#invite=KOD) -->
+  <section id="invite" class="shared" hidden>
+    <div class="from"><img class="small-icon" src="icon.png" alt=""><span data-t="invTitle"></span></div>
+    <p class="meta" data-t="invText"></p>
+    <div id="inv-code" class="code"></div>
+    <p class="meta" data-t="invSteps"></p>
+  </section>
+  <div id="invite-btns" class="btns" hidden>
+    <a id="inv-open" class="btn primary" href="#" hidden><span data-t="openApp"></span></a>
+    <button id="inv-copy" class="btn" type="button"><span data-t="copyCode"></span></button>
   </div>
 
   <!-- Opća stranica -->
@@ -88,19 +101,20 @@ footer a { color:var(--muted); }
 var APP_STORE_URL = "https://apps.apple.com/app/id6826003328";
 var PLAY_URL = "https://play.google.com/store/apps/details?id=com.ivicamaric.notego";
 var PLAY_LIVE = false;   // true kad NoteGo izađe na Google Play
+var ANDROID_INVITE = false;   // true kad Android NoteGo podržava kontakte (notego://invite)
 
 var T = {
-  hr: { sub:"Bilješke, liste i termini – NoteGo te podsjeti i kaže kada trebaš krenuti.", ios:"Preuzmi za iPhone", android:"Preuzmi za Android", soon:"Android – uskoro", f1:"Bilješke i liste za kupovinu s kvačicama", f2:"Termini sami idu u kalendar, s podsjetnicima", f3:"„Krenite u …” – vrijeme puta s prometom", f4:"Pošalji listu ili termin prijatelju", privacy:"Pravila privatnosti",
+  hr: { invTitle:"Poziv za NoteGo", invText:"Netko te poziva da se povežete u NoteGo i šaljete liste i termine izravno jedno drugome.", invSteps:"Otvori NoteGo → Postavke → NoteGo kontakti → upiši ovaj kod ili skeniraj QR kod.", copyCode:"Kopiraj kod", openApp:"Poveži u NoteGo", sub:"Bilješke, liste i termini – NoteGo te podsjeti i kaže kada trebaš krenuti.", ios:"Preuzmi za iPhone", android:"Preuzmi za Android", soon:"Android – uskoro", f1:"Bilješke i liste za kupovinu s kvačicama", f2:"Termini sami idu u kalendar, s podsjetnicima", f3:"„Krenite u …” – vrijeme puta s prometom", f4:"Pošalji listu ili termin prijatelju", privacy:"Pravila privatnosti",
         from:"Poslano s NoteGo", import:"Preuzmi u NoteGo", copy:"Kopiraj listu", copied:"Kopirano ✓ – zalijepi u NoteGo", iosHint:"Na iPhoneu: kopiraj listu i zalijepi je u NoteGo kao novu bilješku. Izravno preuzimanje stiže uskoro.", noApp:"Još nemaš NoteGo?", copyA:"Kopiraj termin", hintA:"Na iPhoneu: kopiraj termin i zalijepi ga u NoteGo kao novu bilješku – datum, sat i adresu NoteGo prepozna sam." },
-  de: { sub:"Notizen, Listen und Termine – NoteGo erinnert dich und sagt, wann du losfahren musst.", ios:"Für iPhone laden", android:"Für Android laden", soon:"Android – bald verfügbar", f1:"Notizen und Einkaufslisten zum Abhaken", f2:"Termine automatisch im Kalender, mit Erinnerungen", f3:"„Jetzt losfahren“ – Fahrzeit mit Verkehr", f4:"Liste oder Termin an Freunde senden", privacy:"Datenschutz",
+  de: { invTitle:"Einladung zu NoteGo", invText:"Jemand lädt dich ein, euch in NoteGo zu verbinden und Listen und Termine direkt zu senden.", invSteps:"Öffne NoteGo → Einstellungen → NoteGo-Kontakte → gib diesen Code ein oder scanne den QR-Code.", copyCode:"Code kopieren", openApp:"In NoteGo verbinden", sub:"Notizen, Listen und Termine – NoteGo erinnert dich und sagt, wann du losfahren musst.", ios:"Für iPhone laden", android:"Für Android laden", soon:"Android – bald verfügbar", f1:"Notizen und Einkaufslisten zum Abhaken", f2:"Termine automatisch im Kalender, mit Erinnerungen", f3:"„Jetzt losfahren“ – Fahrzeit mit Verkehr", f4:"Liste oder Termin an Freunde senden", privacy:"Datenschutz",
         from:"Gesendet mit NoteGo", import:"In NoteGo übernehmen", copy:"Liste kopieren", copied:"Kopiert ✓ – in NoteGo einfügen", iosHint:"Auf dem iPhone: Liste kopieren und in NoteGo als neue Notiz einfügen. Direktes Übernehmen kommt bald.", noApp:"Noch kein NoteGo?", copyA:"Termin kopieren", hintA:"Auf dem iPhone: Termin kopieren und in NoteGo als neue Notiz einfügen – Datum, Uhrzeit und Adresse erkennt NoteGo selbst." },
-  en: { sub:"Notes, lists and appointments – NoteGo reminds you and tells you when to leave.", ios:"Get it for iPhone", android:"Get it for Android", soon:"Android – coming soon", f1:"Notes and shopping lists with checkboxes", f2:"Appointments go to your calendar, with reminders", f3:"“Leave now” – travel time with traffic", f4:"Send a list or appointment to friends", privacy:"Privacy",
+  en: { invTitle:"Invitation to NoteGo", invText:"Someone invites you to connect in NoteGo and send lists and appointments directly to each other.", invSteps:"Open NoteGo → Settings → NoteGo contacts → enter this code or scan the QR code.", copyCode:"Copy code", openApp:"Connect in NoteGo", sub:"Notes, lists and appointments – NoteGo reminds you and tells you when to leave.", ios:"Get it for iPhone", android:"Get it for Android", soon:"Android – coming soon", f1:"Notes and shopping lists with checkboxes", f2:"Appointments go to your calendar, with reminders", f3:"“Leave now” – travel time with traffic", f4:"Send a list or appointment to friends", privacy:"Privacy",
         from:"Sent with NoteGo", import:"Add to NoteGo", copy:"Copy list", copied:"Copied ✓ – paste into NoteGo", iosHint:"On iPhone: copy the list and paste it into NoteGo as a new note. Direct import is coming soon.", noApp:"No NoteGo yet?", copyA:"Copy appointment", hintA:"On iPhone: copy the appointment and paste it into NoteGo as a new note – NoteGo recognizes date, time and address." },
-  es: { sub:"Notas, listas y citas: NoteGo te avisa y te dice cuándo salir.", ios:"Descargar para iPhone", android:"Descargar para Android", soon:"Android – muy pronto", f1:"Notas y listas de compras con casillas", f2:"Las citas van al calendario, con recordatorios", f3:"«Sal ahora»: tiempo de viaje con tráfico", f4:"Envía una lista o cita a tus amigos", privacy:"Privacidad",
+  es: { invTitle:"Invitación a NoteGo", invText:"Alguien te invita a conectar en NoteGo y enviaros listas y citas directamente.", invSteps:"Abre NoteGo → Ajustes → Contactos NoteGo → introduce este código o escanea el código QR.", copyCode:"Copiar código", openApp:"Conectar en NoteGo", sub:"Notas, listas y citas: NoteGo te avisa y te dice cuándo salir.", ios:"Descargar para iPhone", android:"Descargar para Android", soon:"Android – muy pronto", f1:"Notas y listas de compras con casillas", f2:"Las citas van al calendario, con recordatorios", f3:"«Sal ahora»: tiempo de viaje con tráfico", f4:"Envía una lista o cita a tus amigos", privacy:"Privacidad",
         from:"Enviado con NoteGo", import:"Añadir a NoteGo", copy:"Copiar lista", copied:"Copiado ✓ – pégalo en NoteGo", iosHint:"En iPhone: copia la lista y pégala en NoteGo como nota nueva. La importación directa llega pronto.", noApp:"¿Aún no tienes NoteGo?", copyA:"Copiar cita", hintA:"En iPhone: copia la cita y pégala en NoteGo como nota nueva; NoteGo reconoce fecha, hora y dirección." },
-  ru: { sub:"Заметки, списки и встречи — NoteGo напомнит и подскажет, когда выезжать.", ios:"Скачать для iPhone", android:"Скачать для Android", soon:"Android — скоро", f1:"Заметки и списки покупок с галочками", f2:"Встречи сами попадают в календарь, с напоминаниями", f3:"«Пора выезжать» — время в пути с учётом пробок", f4:"Отправьте список или встречу друзьям", privacy:"Конфиденциальность",
+  ru: { invTitle:"Приглашение в NoteGo", invText:"Вас приглашают связаться в NoteGo и отправлять друг другу списки и встречи напрямую.", invSteps:"Откройте NoteGo → Настройки → Контакты NoteGo → введите этот код или отсканируйте QR-код.", copyCode:"Скопировать код", openApp:"Связать в NoteGo", sub:"Заметки, списки и встречи — NoteGo напомнит и подскажет, когда выезжать.", ios:"Скачать для iPhone", android:"Скачать для Android", soon:"Android — скоро", f1:"Заметки и списки покупок с галочками", f2:"Встречи сами попадают в календарь, с напоминаниями", f3:"«Пора выезжать» — время в пути с учётом пробок", f4:"Отправьте список или встречу друзьям", privacy:"Конфиденциальность",
         from:"Отправлено из NoteGo", import:"Добавить в NoteGo", copy:"Скопировать список", copied:"Скопировано ✓ — вставьте в NoteGo", iosHint:"На iPhone: скопируйте список и вставьте его в NoteGo как новую заметку. Прямой импорт скоро появится.", noApp:"Ещё нет NoteGo?", copyA:"Скопировать встречу", hintA:"На iPhone: скопируйте встречу и вставьте её в NoteGo как новую заметку — дату, время и адрес NoteGo распознает сам." },
-  pt: { sub:"Notas, listas e compromissos – o NoteGo lembra você e diz quando sair.", ios:"Baixar para iPhone", android:"Baixar para Android", soon:"Android – em breve", f1:"Notas e listas de compras com caixas de seleção", f2:"Compromissos vão para o calendário, com lembretes", f3:"«Saia agora» – tempo de viagem com trânsito", f4:"Envie uma lista ou compromisso a amigos", privacy:"Privacidade",
+  pt: { invTitle:"Convite para o NoteGo", invText:"Alguém convida você para se conectar no NoteGo e enviar listas e compromissos diretamente.", invSteps:"Abra o NoteGo → Ajustes → Contatos NoteGo → digite este código ou escaneie o código QR.", copyCode:"Copiar código", openApp:"Conectar no NoteGo", sub:"Notas, listas e compromissos – o NoteGo lembra você e diz quando sair.", ios:"Baixar para iPhone", android:"Baixar para Android", soon:"Android – em breve", f1:"Notas e listas de compras com caixas de seleção", f2:"Compromissos vão para o calendário, com lembretes", f3:"«Saia agora» – tempo de viagem com trânsito", f4:"Envie uma lista ou compromisso a amigos", privacy:"Privacidade",
         from:"Enviado com NoteGo", import:"Adicionar ao NoteGo", copy:"Copiar lista", copied:"Copiado ✓ – cole no NoteGo", iosHint:"No iPhone: copie a lista e cole no NoteGo como nova nota. A importação direta chega em breve.", noApp:"Ainda não tem o NoteGo?", copyA:"Copiar compromisso", hintA:"No iPhone: copie o compromisso e cole no NoteGo como nova nota – data, hora e endereço o NoteGo reconhece sozinho." }
 };
 var lang = (navigator.language || "en").slice(0, 2).toLowerCase();
@@ -129,7 +143,36 @@ function decode(s) {
   } catch (e) { return null; }
 }
 var hash = location.hash.slice(1);
-var text = hash ? decode(hash) : null;
+var invite = hash.match(/^invite=([A-Za-z0-9]{8})$/);
+var text = hash && !invite ? decode(hash) : null;
+
+// ▼ Poziv: pokaži kod, kopiranje, na Androidu otvori NoteGo
+if (invite) {
+  var code = invite[1].toUpperCase();
+  document.getElementById("inv-code").textContent = code.slice(0, 4) + "-" + code.slice(4);
+  document.getElementById("invite").hidden = false;
+  document.getElementById("invite-btns").hidden = false;
+  document.getElementById("landing").hidden = true;
+  document.getElementById("features").hidden = true;
+  if (isAndroid && ANDROID_INVITE) {
+    var io = document.getElementById("inv-open");
+    io.hidden = false;
+    io.href = "intent://invite?c=" + code + "#Intent;scheme=notego;package=com.ivicamaric.notego;S.browser_fallback_url=" +
+      encodeURIComponent(PLAY_LIVE ? PLAY_URL : location.href.split("#")[0]) + ";end";
+  } else {
+    document.getElementById("inv-copy").classList.add("primary");
+  }
+  document.getElementById("inv-copy").addEventListener("click", function () {
+    var btn = this;
+    function ok() { btn.querySelector("span").textContent = "✓ " + code; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(ok, function () { window.prompt("", code); });
+    } else { window.prompt("", code); }
+  });
+  var h2 = document.createElement("p");
+  h2.className = "hint"; h2.style.margin = "24px 0 8px"; h2.textContent = t.noApp;
+  ios.parentNode.parentNode.insertBefore(h2, ios.parentNode);
+}
 
 if (text && text.trim()) {
   var lines = text.split("\n").map(function (l) { return l.trim(); }).filter(Boolean);
@@ -205,7 +248,7 @@ if (text && text.trim()) {
 
 // Gumb za vlastiti telefon je istaknut i prvi
 if (isAndroid && PLAY_LIVE) { android.classList.add("primary"); ios.parentNode.appendChild(ios); }
-else if (!text) { ios.classList.add("primary"); }
+else if (!text && !invite) { ios.classList.add("primary"); }
 </script>
 </body>
 </html>
